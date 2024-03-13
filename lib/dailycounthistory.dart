@@ -182,7 +182,8 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
 
                     child: FutureBuilder<List<MealNew>>(
-                      future: _meals,
+                     // future: _meals,
+                      future: DBHelperTwo.getMealsSummaryByDate(selectedDate.toString()),
                       builder: (context, snapshot) {
 
 
