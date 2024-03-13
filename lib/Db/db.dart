@@ -50,7 +50,24 @@ class DBHelper {
       );
     });
   }
+
+
+  static Future<List<Meal>> getMealsByDate(String date) async{
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db!.query('meals',where: 'date = ?',whereArgs: [date],);
+    return List.generate(maps.length, (i){
+      return Meal(
+        mealType: maps[i]['mealType'],
+        count: maps[i]['count'],
+        date: maps[i]['date'],
+        time: maps[i]['time'],
+      );
+    });
+  }
 }
+
+
+
 
 class Meal {
   final String mealType;

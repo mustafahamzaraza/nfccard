@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:nfc/Dashboard/myprofile.dart';
-import 'package:nfc/Trash/trash.dart';
 import 'package:nfc/homescreen.dart';
 import 'package:nfc/colors.dart';
 import 'package:nfc/newnfc.dart';
@@ -10,7 +9,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:provider/provider.dart';
 
 class SignIn extends StatefulWidget {
   const SignIn({Key? key}) : super(key: key);
@@ -112,11 +111,14 @@ class _SignInState extends State<SignIn> {
            if(status == '01'){
 
 
-             // SharedPreferences prefs = await SharedPreferences.getInstance();
-              //await prefs.setBool('isLoggedIn', true);
-              //setState(() {
-               // isLoggedIn = true;
-              //});
+             //Provider.of<AuthProvider>(context,listen: false).login();
+
+
+              SharedPreferences prefs = await SharedPreferences.getInstance();
+              await prefs.setBool('isLoggedIn', true);
+              setState(() {
+                isLoggedIn = true;
+              });
              Future.delayed(Duration.zero, () {
               // Navigator. ...
                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HomeScreen()));
@@ -233,7 +235,7 @@ class _SignInState extends State<SignIn> {
                         Container(
                             alignment: Alignment.topLeft,
                             padding: const EdgeInsets.only(left: 10,right: 10,bottom: 10),
-                            child: Text(
+                            child:  Text(
                               'Please login to continue',
                               style: TextStyle(fontSize: 15,fontWeight: FontWeight.normal,color: Colors.white),
                             )),

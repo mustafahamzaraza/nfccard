@@ -1,6 +1,7 @@
 import 'dart:convert';
-
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
+//import 'package:nfc/auth.dart';
 import 'package:nfc/colors.dart';
 import 'package:nfc/contact.dart';
 import 'package:nfc/dailycounthistory.dart';
@@ -58,18 +59,18 @@ class _MyDrawerState extends State<MyDrawer> {
   }
 
 
-  void _launchURL() async {
-    final Uri params = Uri(
-      scheme: 'mailto',
-      path: 'info@webonixplatform.com',
-    );
-    String  url = params.toString();
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      print( 'Could not launch $url');
-    }
-  }
+  //void _launchURL() async {
+    //final Uri params = Uri(
+      //scheme: 'mailto',
+     // path: 'info@webonixplatform.com',
+    //);
+    //String  url = params.toString();
+    //if (await canLaunch(url)) {
+    //  await launch(url);
+   // } else {
+   //   print( 'Could not launch $url');
+   // }
+ // }
 
 
 
@@ -324,6 +325,7 @@ class _MyDrawerState extends State<MyDrawer> {
             GestureDetector(
               onTap: (){
                 logout();
+               // Provider.of<AuthProvider>(context,listen: false).logout();
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => SignIn()));
               },
               child: Container(
@@ -359,9 +361,9 @@ class _MyDrawerState extends State<MyDrawer> {
             GestureDetector(
               onTap: ()async{
 
-                final call = Uri.parse("tel:$phone");
-                if(await launchUrl(call)){
-                  _launchURL();
+                final call = Uri.parse(phone);
+                if(await canLaunchUrl(call)){
+                  launchUrl(call);
                 }else{
                   throw 'could not launch $call';
                 }

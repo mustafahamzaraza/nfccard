@@ -30,6 +30,22 @@ class _DailySummaryState extends State<DailySummary> {
     });
   }
 
+  
+  
+  
+  
+//new
+  //Future<void> _filterMealsByDate(DateTime selectedDate) async{
+   // final List<Meal> filterMeals = await DBHelper.meals();
+   // setState(() {
+   //   _meals = filteredMeals.where((meal) => meal.date == DateFormat('yyyy-MM-dd').format(selectedDate)).toList();
+  //  });
+ // }
+
+
+
+
+
   Color getColor(Set<MaterialState> states){
     return Colors.grey;
   }
@@ -170,7 +186,8 @@ class _DailySummaryState extends State<DailySummary> {
 
 
                   child: FutureBuilder<List<Meal>>(
-                future: _meals,
+               //  future: _meals,
+                   future: DBHelper.getMealsByDate(selectedDate.toString()),
                   builder: (context, snapshot) {
 
 
@@ -224,9 +241,6 @@ class _DailySummaryState extends State<DailySummary> {
                                   mealname = "Dinner";
                               }
 
-
-
-
                               return DataRow(
                                   cells: <DataCell>[
                                     DataCell(Text(srnum,style: TextStyle(fontSize: MediaQuery.of(context).size.width/51))),
@@ -234,9 +248,6 @@ class _DailySummaryState extends State<DailySummary> {
                                     DataCell(Text(item.time,style: TextStyle(fontSize: MediaQuery.of(context).size.width/51))),
                                     DataCell(Text(item.count,style: TextStyle(fontSize: MediaQuery.of(context).size.width/51))),
                                     DataCell(Text(mealname,style: TextStyle(fontSize: MediaQuery.of(context).size.width/51))),
-
-
-
                                   ]);
                             }).toList(),
                           ),
@@ -246,8 +257,6 @@ class _DailySummaryState extends State<DailySummary> {
                     }
                   },
                 ),
-
-
                       ),
               ),
             )
