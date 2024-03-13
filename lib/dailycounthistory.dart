@@ -132,15 +132,18 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                                   border: InputBorder.none,
                                   hintText: 'Select Date',
 
-                                 suffixIcon: InkWell(
-                                     onTap: (){
-                                       _selectDate(context);
-                                       print('h: ${MediaQuery.of(context).size.width}');
-                                       print('w: ${MediaQuery.of(context).size.height}');
-                                     },
-                                     child: Padding(
+                                 suffixIcon:
+                                // InkWell(
+                                    // onTap: (){
+                                     //  _selectDate(context);
+                                      // print('h: ${MediaQuery.of(context).size.width}');
+                                     //  print('w: ${MediaQuery.of(context).size.height}');
+                                   //  },
+                                   //  child:
+                                     Padding(
                                          padding: const EdgeInsetsDirectional.all(8.0),
-                                         child: Image.asset('images/app_images/date.png'))),
+                                         child: Image.asset('images/app_images/date.png'))
+                                 //),
 
                                 ),
                                 readOnly: true,
