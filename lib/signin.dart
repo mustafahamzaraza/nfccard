@@ -114,15 +114,18 @@ class _SignInState extends State<SignIn> {
              //Provider.of<AuthProvider>(context,listen: false).login();
 
 
-              SharedPreferences prefs = await SharedPreferences.getInstance();
-              await prefs.setBool('isLoggedIn', true);
-              setState(() {
-                isLoggedIn = true;
-              });
+              //SharedPreferences prefs = await SharedPreferences.getInstance();
+              //await prefs.setBool('isLoggedIn', true);
+              //setState(() {
+             //   isLoggedIn = true;
+           //   });
+
+             loginUser();
              Future.delayed(Duration.zero, () {
               // Navigator. ...
                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HomeScreen()));
              });
+
 
 
 
@@ -176,7 +179,10 @@ class _SignInState extends State<SignIn> {
     preferences.setString('photo', photo);
   }
 
-
+  Future<void> loginUser() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -93,6 +93,12 @@ class _MyDrawerState extends State<MyDrawer> {
   }
 
 
+    Future<void> logoutUser() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isLoggedIn', false);
+  }
+
+
   @override
   Widget build(BuildContext context) {
 
@@ -324,7 +330,8 @@ class _MyDrawerState extends State<MyDrawer> {
             SizedBox(width: 10,),
             GestureDetector(
               onTap: (){
-                logout();
+              logoutUser();
+                //  logout();
                // Provider.of<AuthProvider>(context,listen: false).logout();
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => SignIn()));
               },

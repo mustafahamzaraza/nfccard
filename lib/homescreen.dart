@@ -4,7 +4,7 @@ import 'package:nfc/Dashboard/more.dart';
 import 'package:nfc/Dashboard/settings.dart';
 import 'package:nfc/contact.dart';
 import 'package:nfc/foodcourt.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -24,6 +24,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     setState(() {
       _currentIndex = page;
     });
+  }
+
+    Future<void> logoutUser() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isLoggedIn', false);
   }
 
   @override
