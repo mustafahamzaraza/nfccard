@@ -139,9 +139,15 @@ class _FoodDashState extends State<FoodDash> {
                         ),
                       ),
                     ),
-                    Container(
-                        width: 250,
-                        child: Center(child: Text("Dashboard",style: TextStyle(color: Colors.white,fontSize: 20),))),
+                    GestureDetector(
+                      onTap: (){
+                        print('height: ${MediaQuery.of(context).size.height}');
+                        print('width: ${MediaQuery.of(context).size.width}');
+                      },
+                      child: Container(
+                          width: MediaQuery.of(context).size.width/1.64,
+                          child: Center(child: Text("Dashboard",style: TextStyle(color: Colors.white,fontSize: 20),))),
+                    ),
                     Container(
                       height: 52,
                       width: 52,
@@ -246,7 +252,7 @@ class _FoodDashState extends State<FoodDash> {
 
                             ),
                           ),
-                        ),
+                          ),
 
                       ],
                     ),
@@ -308,7 +314,6 @@ class _FoodDashState extends State<FoodDash> {
                                     SizedBox(
                                       height: 30,
                                     ),
-
 
 
                                     Container(

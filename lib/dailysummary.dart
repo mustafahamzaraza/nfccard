@@ -107,22 +107,18 @@ class _DailySummaryState extends State<DailySummary> {
                 ),
 
                 GestureDetector(
+                  onTap: (){
+                    _selectDate(context);
+                  },
                   child: Container(
                     height: MediaQuery.of(context).size.height / 13,
                     width: MediaQuery.of(context).size.width / 1,
-                    //  margin: EdgeInsets.only(
-                    //       left: MediaQuery.of(context).size.width / 78.6,
-                    //         right: MediaQuery.of(context).size.width / 78.6),
-                    // color: Colors.brown.shade50,
+
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
 
-                        GestureDetector(
-                          onTap: (){
-                            _selectDate(context);
-                          },
-                          child: Container(
+                         Container(
                             decoration: BoxDecoration(
                                 color: Colors.white,
                                 border: Border.all(
@@ -136,12 +132,15 @@ class _DailySummaryState extends State<DailySummary> {
                             MediaQuery.of(context).size.height / 16.06,
                             width: MediaQuery.of(context).size.width / 1.18,
                             child: Padding(
-                              padding: EdgeInsets.only(top: 4),
+                              padding: EdgeInsets.only(top: MediaQuery.of(context).size.height/216.5,bottom: 0),
                               child: TextField(
                                 // controller: pickUpdateController,
                                 //editing controller of this TextField
                                 decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 15.0),
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: MediaQuery.of(context).size.height/173.2,
+                                      horizontal: MediaQuery.of(context).size.width/27.4
+                                  ),
                                   border: InputBorder.none,
                                   hintText: 'Select Date',
 
@@ -157,7 +156,7 @@ class _DailySummaryState extends State<DailySummary> {
                               ),
                             ),
                           ),
-                        ),
+
 
                       ],
                     ),
@@ -177,14 +176,6 @@ class _DailySummaryState extends State<DailySummary> {
                 child: Container(
                   color: Colors.white,
                   width: MediaQuery.of(context).size.width,
-                 // padding: EdgeInsets.symmetric(horizontal: 0.0),
-                  //  decoration: baseBackgroundDecoration,
-                  //child: CustomScrollView(
-                    //slivers: [
-                      //SliverFillRemaining(
-                      //  hasScrollBody: false,
-
-
                   child: FutureBuilder<List<Meal>>(
                //  future: _meals,
                    future: DBHelper.getMealsByDate(selectedDate.toString()),

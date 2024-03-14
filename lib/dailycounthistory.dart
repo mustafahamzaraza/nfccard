@@ -94,22 +94,17 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                 ),
 
                 GestureDetector(
+                  onTap: (){
+                    _selectDate(context);
+                  },
                   child: Container(
                     height: MediaQuery.of(context).size.height / 13,
                     width: MediaQuery.of(context).size.width / 1,
-                    //  margin: EdgeInsets.only(
-                    //       left: MediaQuery.of(context).size.width / 78.6,
-                    //         right: MediaQuery.of(context).size.width / 78.6),
-                    // color: Colors.brown.shade50,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
 
-                        GestureDetector(
-                          onTap: (){
-                            _selectDate(context);
-                          },
-                          child: Container(
+                        Container(
                             decoration: BoxDecoration(
                                 color: Colors.white,
                                 border: Border.all(
@@ -119,32 +114,25 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                             ),
                             //  color: Colors.brown.shade50,
                             padding: const EdgeInsets.all(5),
-                            height:
-                            MediaQuery.of(context).size.height / 16.06,
+                            height: MediaQuery.of(context).size.height / 16.06,
                             width: MediaQuery.of(context).size.width / 1.18,
                             child: Padding(
-                              padding: EdgeInsets.only(top: 4),
+                              padding: EdgeInsets.only(top: MediaQuery.of(context).size.height/216.5,bottom: 0),
                               child: TextField(
                                 // controller: pickUpdateController,
                                 //editing controller of this TextField
                                 decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 15.0),
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: MediaQuery.of(context).size.height/173.2,
+                                      horizontal: MediaQuery.of(context).size.width/27.4
+                                  ),
                                   border: InputBorder.none,
                                   hintText: 'Select Date',
 
                                  suffixIcon:
-                                // InkWell(
-                                    // onTap: (){
-                                     //  _selectDate(context);
-                                      // print('h: ${MediaQuery.of(context).size.width}');
-                                     //  print('w: ${MediaQuery.of(context).size.height}');
-                                   //  },
-                                   //  child:
                                      Padding(
                                          padding: const EdgeInsetsDirectional.all(8.0),
                                          child: Image.asset('images/app_images/date.png'))
-                                 //),
-
                                 ),
                                 readOnly: true,
 
@@ -153,7 +141,7 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                               ),
                             ),
                           ),
-                        ),
+
 
                       ],
                     ),
