@@ -8,6 +8,7 @@ import 'package:nfc/dailycounthistory.dart';
 import 'package:nfc/dailysummary.dart';
 import 'package:flutter_nfc_kit/flutter_nfc_kit.dart';
 import 'package:intl/intl.dart';
+import 'package:lottie/lottie.dart';
 
 
 class FoodDashLunch extends StatefulWidget {
@@ -42,6 +43,7 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
 
 
   var biryani = 0;
+  var countertap = 0;
 
 
   @override
@@ -78,40 +80,17 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
 
 
   void recordTap(String cardUid) {
-
-    // Check if the card has already been tapped for the specific meal
     if (tappedCards.contains(cardUid)) {
       biryani = 1;
      showDialog(context: context, builder: (BuildContext context) => _dialogcardalreadytapped(context));
-      // showDialog(
-      //   context: this.context,
-      //   builder: (context) => AlertDialog(
-      //     title: Text('Warning'),
-      //     content: Text('Card has already been tapped for $distributionType.'),
-      //     actions: <Widget>[
-      //       TextButton(
-      //         onPressed: () {
-      //           Navigator.of(context).pop();
-      //         },
-      //         child: Center(child: Text('OK')),
-      //       ),
-      //     ],
-      //   ),
-      // );
       return;
     }
-
     // Record the tap
+    countertap = 1;
     currentDate = DateTime.now().toString();
-   // distributionDate = DateTime.now().toLocal().toString();
-   
+    // distributionDate = DateTime.now().toLocal().toString();
     //formattedDate = DateFormat('MMM d, yyyy').format(now);
-
     //formattedDate = DateFormat('dd/MM/yy').format(widget.date);
-
-
-
-
 
     String tapRecord = 'Food Distribution Date: $distributionDate\n'
         'Card UID: $cardUid\n'
@@ -243,24 +222,26 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
   AssetImage _image = AssetImage('images/app_images/notstarted.png');
 
 
+  var url = '';
+
   void ccc(){
-    if(counter == 1){
-      _image = AssetImage('images/app_images/doneic.png');
-    }
     if(biryani == 1){
-      _image = AssetImage('images/app_images/notstarted.png');
+    //  _image = AssetImage('images/app_images/doneic.png');
+
+      setState(() {
+        url ='https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/Mobilo/Colon.json';
+      });
+
+    }
+    if(countertap == 1){
+    //  _image = AssetImage('images/app_images/notstarted.png');
+    setState(() {
+      url = 'https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/14595-thumbs-up.json';
+    });
+
     }
   }
 
-
-  // String ccc(){
-  //   if(counter > 0){
-  //     return "images/app_images/doneic.png";
-  //   }
-  //   else{
-  //     return "images/app_images/notstarted.png";
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -419,18 +400,24 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
 
                       SizedBox(height: 40,),
 
+
                       Center(
                         child: GestureDetector(
-                          onTap: (){},
+                          onTap: (){
+
+                          },
 
                           child: Container(
                             color: Colors.white,
                             height: 50,
                             width: 50,
-                            child: Image(
-                              image: _image,
-                              width: 35,
-                              height: 35,
+                            //child: Image(
+                             // image: _image,
+                            //  width: 35,
+                           //   height: 35,
+                          //  ),
+                            child: Lottie.network(
+                                url
                             ),
                           ),
 

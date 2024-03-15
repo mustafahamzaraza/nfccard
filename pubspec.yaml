@@ -59,6 +59,7 @@ dev_dependencies:
   flutter_inappwebview:
   intl:
   url_launcher:
+  lottie:
   webview_flutter: ^4.2.3
 
  # flutter_nfc_reader:
