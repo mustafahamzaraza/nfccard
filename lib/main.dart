@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nfc/signin.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'homescreen.dart';
 
 void main() {

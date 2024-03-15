@@ -42,7 +42,7 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
   DateTime current = DateTime.now().subtract(Duration(days: 1));
 
 
-  var biryani = 0;
+  var biryani = 1;
   var countertap = 0;
 
 
