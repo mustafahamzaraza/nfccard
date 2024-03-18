@@ -6,6 +6,9 @@ import 'package:nfc/common.dart';
 import 'package:nfc/dailycounthistory.dart';
 import 'package:nfc/dailysummary.dart';
 import 'package:nfc/homescreen.dart';
+import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 
 class DailyCountHistory extends StatefulWidget {
   const DailyCountHistory({super.key});
@@ -20,10 +23,15 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
   late Future<List<MealNew>> _meals;
 
+
+  late Future<List<MealNew>> _mealsdate;
+
+
   @override
   void initState() {
     super.initState();
     _getMealsNew();
+    _getMealsNewWithDate();
   }
 
   Future<void> _getMealsNew() async {
@@ -32,9 +40,20 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
     });
   }
 
+
+  String? format;
+
+  Future<void> _getMealsNewWithDate() async {
+    setState(() {
+      _mealsdate = DBHelperTwo.getMealsSummaryByDate(format ?? '');
+    });
+  }
+
+
   Color getColor(Set<MaterialState> states){
     return Colors.grey;
   }
+
 
 
 
@@ -42,16 +61,32 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
   DateTime selectedDate = DateTime.now();
   Future<void> _selectDate(BuildContext context) async{
-    DateTime? picked = await showDatePicker(context: context, initialDate: selectedDate, firstDate: DateTime.now().subtract(Duration(days: 1)), lastDate: DateTime.now(),);
-    if(picked != null && picked != selectedDate)setState(() {
-      selectedDate = picked;
-    });
+    DateTime? picked = await showDatePicker(context: context,
+        initialDate: selectedDate,
+        firstDate: DateTime.now(),
+        lastDate: DateTime.utc(DateTime.now().year,1,1)
+    //  firstDate: DateTime.now().subtract(Duration(days: 1)),
+      //lastDate: DateTime.now(),
+    );
+    if(picked != null && picked != selectedDate)
+     {
+       setState(() {
+         selectedDate = picked;
+         // _getMealsNewWithDate();
+         print('selected date mthod: $selectedDate');
+       });
+     }
   }
 
   String? touch = "false";
 
   @override
+
   Widget build(BuildContext context) {
+
+
+    format = DateFormat('MMM d, yyyy').format(selectedDate);
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -130,9 +165,14 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                                   hintText: 'Select Date',
 
                                  suffixIcon:
-                                     Padding(
-                                         padding: const EdgeInsetsDirectional.all(8.0),
-                                         child: Image.asset('images/app_images/date.png'))
+                                     InkWell(
+                                       onTap: (){
+                                         _selectDate(context);
+                                       },
+                                       child: Padding(
+                                           padding: const EdgeInsetsDirectional.all(8.0),
+                                           child: Image.asset('images/app_images/date.png')),
+                                     )
                                 ),
                                 readOnly: true,
 
@@ -161,17 +201,13 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                   child: Container(
                     color: Colors.white,
                     width: MediaQuery.of(context).size.width,
-                    // padding: EdgeInsets.symmetric(horizontal: 0.0),
-                    //  decoration: baseBackgroundDecoration,
-                    //child: CustomScrollView(
-                    //slivers: [
-                    //SliverFillRemaining(
-                    //  hasScrollBody: false,
-
 
                     child: FutureBuilder<List<MealNew>>(
-                     // future: _meals,
-                      future: DBHelperTwo.getMealsSummaryByDate(selectedDate.toString()),
+
+                      //future: _meals,
+                      //future: DBHelperTwo.getMealsSummaryByDate(selectedDate.toString()),
+                      future: _mealsdate,
+
                       builder: (context, snapshot) {
 
 
