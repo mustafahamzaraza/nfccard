@@ -45,7 +45,11 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
   Future<void> _getMealsNewWithDate() async {
     setState(() {
-      _mealsdate = DBHelperTwo.getMealsSummaryByDate(format ?? '');
+      _mealsdate = DBHelperTwo.getMealsSummaryByDate(
+        DateFormat('MMM d, yyyy').format(selectedDate)
+        //  format ?? ''
+      //'Mar 18, 2024'
+      );
     });
   }
 
@@ -63,16 +67,16 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
   Future<void> _selectDate(BuildContext context) async{
     DateTime? picked = await showDatePicker(context: context,
         initialDate: selectedDate,
-        firstDate: DateTime.now(),
-        lastDate: DateTime.utc(DateTime.now().year,1,1)
-    //  firstDate: DateTime.now().subtract(Duration(days: 1)),
-      //lastDate: DateTime.now(),
+        //firstDate: DateTime.now(),
+        //firstDate: DateTime.now().subtract(Duration(days: 15)),
+        firstDate: DateTime(DateTime.now().year, 1,1),
+        lastDate: DateTime.now()
     );
     if(picked != null && picked != selectedDate)
      {
        setState(() {
          selectedDate = picked;
-         // _getMealsNewWithDate();
+          _getMealsNewWithDate();
          print('selected date mthod: $selectedDate');
        });
      }
@@ -114,9 +118,14 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                           },
                           child: Icon(Icons.arrow_back_ios,color: Colors.white,)),
                     ),
-                    Container(
-                        width: 250,
-                        child: Center(child: Text("Daily Summary",style: TextStyle(color: Colors.white,fontSize: 20),))),
+                    InkWell(
+                      onTap: (){
+                        print('formatttt : $format');
+                      },
+                      child: Container(
+                          width: 250,
+                          child: Center(child: Text("Daily Summary",style: TextStyle(color: Colors.white,fontSize: 20),))),
+                    ),
                     Container(
                       height: 30,
                       width: 35,
@@ -131,6 +140,7 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                 GestureDetector(
                   onTap: (){
                     _selectDate(context);
+                    print('formatttt : $format');
                   },
                   child: Container(
                     height: MediaQuery.of(context).size.height / 13,
@@ -162,7 +172,7 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                                       horizontal: MediaQuery.of(context).size.width/27.4
                                   ),
                                   border: InputBorder.none,
-                                  hintText: 'Select Date',
+                                  hintText: '$format',
 
                                  suffixIcon:
                                      InkWell(
@@ -204,9 +214,9 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
                     child: FutureBuilder<List<MealNew>>(
 
-                      //future: _meals,
+                    //  future: _meals,
                       //future: DBHelperTwo.getMealsSummaryByDate(selectedDate.toString()),
-                      future: _mealsdate,
+                     future: _mealsdate,
 
                       builder: (context, snapshot) {
 

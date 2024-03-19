@@ -63,7 +63,9 @@ class _FoodDashState extends State<FoodDash> {
 
   DateTime selectedDate = DateTime.now();
   Future<void> _selectDate(BuildContext context) async{
-    DateTime? picked = await showDatePicker(context: context, initialDate: selectedDate, firstDate: DateTime.now().subtract(Duration(days: 1)), lastDate: DateTime.now(),);
+    DateTime? picked = await showDatePicker(context: context, initialDate: selectedDate,
+      firstDate: DateTime.now().subtract(Duration(days: 1)),
+      lastDate: DateTime.now(),);
     if(picked != null && picked != selectedDate) {
       setState(() {
       selectedDate = picked;
