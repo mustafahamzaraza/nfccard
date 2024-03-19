@@ -207,7 +207,7 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Padding(
-                  padding: EdgeInsets.only(top: 1),
+                  padding: EdgeInsets.only(top: 1,bottom: 5),
                   child: Container(
                     color: Colors.white,
                     width: MediaQuery.of(context).size.width,
@@ -352,6 +352,7 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                                                             },
                                                             child: Icon(Icons.send,color: Colors.blue,size: 20,)),
 
+                                                      SizedBox(height: 3,),
 
                                                     ],
                                                   )
@@ -360,14 +361,14 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
                                                 ],
                                               ),
 
-
+                                              SizedBox(height: 3,),
                                             ],
                                           ),
                                         ),
                                       ),
                                     ),
 
-
+                                      SizedBox(height: 10,),
 
                                    ],);
                                 }

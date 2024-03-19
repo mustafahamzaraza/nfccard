@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:nfc/Db/db.dart';
@@ -37,7 +38,8 @@ class _FoodDashDinnerState extends State<FoodDashDinner> {
   int? recordlength;
   var counter = 0;
 
-  var biryani = 0;
+  var biryani = 1;
+  var countertap = 0;
 
   DateTime current = DateTime.now().subtract(Duration(days: 1));
 
@@ -82,24 +84,10 @@ class _FoodDashDinnerState extends State<FoodDashDinner> {
     if (tappedCards.contains(cardUid)) {
       biryani = 1;
     showDialog(context: context, builder: (BuildContext context) => _dialogcardalreadytapped(context));
-      // showDialog(
-      //   context: this.context,
-      //   builder: (context) => AlertDialog(
-      //     title: Text('Warning'),
-      //     content: Text('Card has already been tapped for $distributionType.'),
-      //     actions: <Widget>[
-      //       TextButton(
-      //         onPressed: () {
-      //           Navigator.of(context).pop();
-      //         },
-      //         child: Text('OK'),
-      //       ),
-      //     ],
-      //   ),
-      // );
       return;
     }
 
+    countertap = 1;
     // Record the tap
     currentDate = DateTime.now().toString();
     // distributionDate = DateTime.now().toLocal().toString();
@@ -240,14 +228,33 @@ class _FoodDashDinnerState extends State<FoodDashDinner> {
   AssetImage _image = AssetImage('images/app_images/notstarted.png');
 
 
+  var url = '';
+
   void ccc(){
-    if(counter == 1){
-      _image = AssetImage('images/app_images/doneic.png');
-    }
     if(biryani == 1){
-      _image = AssetImage('images/app_images/notstarted.png');
+      //  _image = AssetImage('images/app_images/doneic.png');
+
+      setState(() {
+        url ='https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/Mobilo/Colon.json';
+      });
+
+    }
+    if(countertap == 1){
+      //  _image = AssetImage('images/app_images/notstarted.png');
+      setState(() {
+        url = 'https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/14595-thumbs-up.json';
+      });
+
     }
   }
+  // void ccc(){
+  //   if(counter == 1){
+  //     _image = AssetImage('images/app_images/doneic.png');
+  //   }
+  //   if(biryani == 1){
+  //     _image = AssetImage('images/app_images/notstarted.png');
+  //   }
+  // }
 
   //images/app_images/dinner
 
@@ -417,11 +424,14 @@ class _FoodDashDinnerState extends State<FoodDashDinner> {
                             color: Colors.white,
                             height: 50,
                             width: 50,
-                            child: Image(
-                              image: _image,
-                              width: 35,
-                              height: 35,
+                            child: Lottie.network(
+                                url
                             ),
+                            // child: Image(
+                             // image: _image,
+                             // width: 35,
+                              //height: 35,
+                            //),
                           ),
 
                         ),
