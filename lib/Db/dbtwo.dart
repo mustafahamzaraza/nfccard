@@ -66,6 +66,20 @@ class DBHelperTwo {
   }
 
 
+  static Future<List<MealNew>> getMealsCountByDate(String date) async{
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db!.query('mealsnew',where: 'date = ?',whereArgs: [date],);
+    return List.generate(maps.length, (i){
+      return MealNew(
+        mealType: maps[i]['mealType'],
+        count: maps[i]['count'],
+        date: maps[i]['date'],
+        time: maps[i]['time'],
+      );
+    });
+  }
+
+
 }
 
 class MealNew {

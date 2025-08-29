@@ -23,7 +23,6 @@ class _DailyCountHistoryState extends State<DailyCountHistory> {
 
   late Future<List<MealNew>> _meals;
 
-
   late Future<List<MealNew>> _mealsdate;
 
 

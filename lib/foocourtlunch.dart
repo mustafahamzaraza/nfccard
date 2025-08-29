@@ -148,6 +148,7 @@ class _FoodDashLunchState extends State<FoodDashLunch> {
     DateTime teatime = DateTime.now();
     String timed = timefordb ?? DateFormat('HH:mm:ss').format(teatime);
 
+
     if (date.isNotEmpty && mealType.isNotEmpty && cardid.isNotEmpty) {
       DBHelper.insertMeal(
           Meal(

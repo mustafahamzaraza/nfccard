@@ -4,6 +4,10 @@ import 'package:nfc/colors.dart';
 import 'package:nfc/common.dart';
 import 'package:nfc/dailycounthistory.dart';
 import 'package:nfc/homescreen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
+import 'package:intl/intl.dart';
+
 
 class DailySummary extends StatefulWidget {
   const DailySummary({super.key});
@@ -18,10 +22,15 @@ class _DailySummaryState extends State<DailySummary> {
 
   late Future<List<Meal>> _meals;
 
+  late Future<List<Meal>> _mealscount;
+
+
+
   @override
   void initState() {
     super.initState();
     _getMeals();
+    _getMealsCount();
   }
 
   Future<void> _getMeals() async {
@@ -29,7 +38,13 @@ class _DailySummaryState extends State<DailySummary> {
       _meals = DBHelper.meals();
     });
   }
-
+  Future<void> _getMealsCount() async {
+    setState(() {
+      _mealscount = DBHelper.getMealsCountByDate(
+          DateFormat('MMM d, yyyy').format(selectedDate)
+      );
+    });
+  }
   
   
   
@@ -56,7 +71,13 @@ class _DailySummaryState extends State<DailySummary> {
 
   DateTime selectedDate = DateTime.now();
   Future<void> _selectDate(BuildContext context) async{
-     DateTime? picked = await showDatePicker(context: context, initialDate: selectedDate, firstDate: DateTime.now().subtract(Duration(days: 1)), lastDate: DateTime.now(),);
+     DateTime? picked = await showDatePicker(context: context,
+       initialDate: selectedDate,
+     //  firstDate: DateTime.now().subtract(Duration(days: 1)),
+     //  lastDate: DateTime.now(),
+         firstDate: DateTime(DateTime.now().year, 1,1),
+         lastDate: DateTime.now()
+     );
     if(picked != null && picked != selectedDate)setState(() {
       selectedDate = picked;
     });
@@ -177,8 +198,10 @@ class _DailySummaryState extends State<DailySummary> {
                   color: Colors.white,
                   width: MediaQuery.of(context).size.width,
                   child: FutureBuilder<List<Meal>>(
-               //  future: _meals,
-                   future: DBHelper.getMealsByDate(selectedDate.toString()),
+                  //future: _meals,
+
+                    future: _mealscount,
+
                   builder: (context, snapshot) {
 
 
